@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081626"/>
+      <stop offset="0.55" stop-color="#123b56"/>
+      <stop offset="1" stop-color="#146b78"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#60e1d0" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#60e1d0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8de7df" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#a8d9ff" stop-opacity=".02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#background)"/>
+  <circle cx="1530" cy="210" r="510" fill="url(#glow)"/>
+  <circle cx="260" cy="900" r="580" fill="url(#glow)" opacity=".55"/>
+  <path d="M0 780C340 650 520 980 850 850s510-390 830-300 210 210 240 250v280H0Z" fill="url(#ribbon)"/>
+  <path d="M0 910c360-100 540 80 880-10s570-270 1040-120v300H0Z" fill="#071624" fill-opacity=".26"/>
+  <g fill="#e1fffc" opacity=".55">
+    <circle cx="280" cy="220" r="3"/>
+    <circle cx="390" cy="340" r="2"/>
+    <circle cx="1680" cy="470" r="3"/>
+    <circle cx="1480" cy="760" r="2"/>
+    <circle cx="1120" cy="170" r="2"/>
+    <circle cx="720" cy="690" r="2"/>
+  </g>
+</svg>
