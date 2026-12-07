@@ -107,7 +107,7 @@ const Home = ({ role = 'customer' }) => {
         <section className="home-page__section" aria-labelledby="analytics-title">
           <div className="home-page__section-heading">
             <div>
-              <p className="home-page__eyebrow">LIVE MYSQL METRICS</p>
+              <p className="home-page__eyebrow">LIVE METRICS</p>
               <h2 id="analytics-title">Store performance</h2>
             </div>
             <p>Real-time figures from cartify_db.</p>
