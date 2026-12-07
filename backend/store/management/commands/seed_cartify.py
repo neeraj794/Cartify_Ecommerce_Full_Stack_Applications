@@ -17,18 +17,41 @@ class Command(BaseCommand):
         parser.add_argument(
             "--data-file",
             type=str,
-            default=str(
-                Path(__file__).resolve().parents[4]
-                / "frontend"
-                / "src"
-                / "jsondata"
-                / "appdata.json"
-            ),
-            help="Path to the original appdata.json file",
+            default="",
+            help="Optional path to appdata.json (defaults to frontend appdata.json or bundled seed_data.json)",
+        )
+        parser.add_argument(
+            "--if-empty",
+            action="store_true",
+            help="Skip seeding if products and default admin already exist",
         )
 
+    def _resolve_data_path(self, explicit_path):
+        if explicit_path:
+            return Path(explicit_path)
+        frontend_data = (
+            Path(__file__).resolve().parents[4]
+            / "frontend"
+            / "src"
+            / "jsondata"
+            / "appdata.json"
+        )
+        if frontend_data.exists():
+            return frontend_data
+        return Path(__file__).resolve().parents[2] / "seed_data.json"
+
     def handle(self, *args, **options):
-        data_path = Path(options["data_file"])
+        if (
+            options["if_empty"]
+            and Product.objects.exists()
+            and User.objects.filter(role=User.ROLE_ADMIN).exists()
+        ):
+            self.stdout.write(
+                self.style.SUCCESS("Database already seeded; skipping (--if-empty).")
+            )
+            return
+
+        data_path = self._resolve_data_path(options["data_file"])
         if not data_path.exists():
             self.stderr.write(self.style.ERROR(f"Seed file not found: {data_path}"))
             return
