@@ -19,31 +19,31 @@ const Landingpage = () => {
   }, [isAuthenticated, isAdmin, navigate])
 
   return (
-    <div className="landing-page">
+    <div className="landing-page flex items-center justify-center w-full">
       <ThemeToggle variant="floating" />
 
-      <div className="landing-shell">
-        <aside className="landing-brand-panel">
-          <div className="landing-brand-logo">
+      <div className="landing-shell grid overflow-hidden">
+        <aside className="landing-brand-panel flex flex-col justify-between">
+          <div className="landing-brand-logo inline-flex items-center">
             <img src={cartifyLogo} alt="Cartify" />
           </div>
           <div className="landing-brand-copy">
-            <p className="landing-eyebrow">CURATED EVERYDAY STORE</p>
+            <p className="landing-eyebrow uppercase tracking-widest">CURATED EVERYDAY STORE</p>
             <h1>Thoughtful goods, seamless checkout.</h1>
             <p className="landing-lead">
               Sign in to manage your storefront catalog or shop with instant
               Card, UPI, Net Banking, Wallet, and Cash on Delivery checkout.
             </p>
           </div>
-          <ul className="landing-highlights">
+          <ul className="landing-highlights flex flex-col">
             <li>Curated catalog with live inventory &amp; verified reviews</li>
             <li>Saved delivery addresses, wishlist &amp; promo codes</li>
             <li>Real-time order tracking &amp; instant payment receipts</li>
           </ul>
         </aside>
 
-        <section className="landing-auth-panel">
-          <div className="role-switcher" role="tablist" aria-label="Portal selection">
+        <section className="landing-auth-panel flex flex-col justify-center">
+          <div className="role-switcher grid grid-cols-2" role="tablist" aria-label="Portal selection">
             <div
               className={`role-switcher__indicator ${isAdminTab ? 'is-left' : 'is-right'}`}
               aria-hidden="true"

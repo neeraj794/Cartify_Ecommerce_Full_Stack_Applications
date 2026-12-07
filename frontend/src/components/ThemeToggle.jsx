@@ -8,7 +8,7 @@ const ThemeToggle = ({ variant = 'navbar' }) => {
   return (
     <button
       type="button"
-      className={`theme-toggle theme-toggle--${variant}`}
+      className={`theme-toggle theme-toggle--${variant} inline-flex items-center justify-center gap-1.5 rounded-full select-none`}
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}

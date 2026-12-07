@@ -243,8 +243,8 @@ const Carts = () => {
   }
 
   return (
-    <main className="cart-page">
-      <header className="cart-header">
+    <main className="cart-page w-full">
+      <header className="cart-header flex justify-between">
         <div>
           <p className="cart-eyebrow">YOUR CART</p>
           <h1>Shopping cart</h1>

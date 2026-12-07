@@ -96,8 +96,8 @@ const AddProduct = () => {
   }
 
   return (
-    <div className="add-products">
-      <div className="head">
+    <div className="add-products w-full">
+      <div className="head flex justify-between">
         <div>
           <h1>{isEdit ? 'Edit Product' : 'Add Product'}</h1>
           <p>

@@ -96,8 +96,8 @@ const Profile = () => {
   }
 
   return (
-    <main className="cart-page">
-      <header className="cart-header">
+    <main className="cart-page w-full">
+      <header className="cart-header flex justify-between">
         <div>
           <p className="cart-eyebrow">ACCOUNT SETTINGS</p>
           <h1>Profile &amp; Saved Addresses</h1>

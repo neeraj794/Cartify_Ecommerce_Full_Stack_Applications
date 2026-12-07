@@ -144,9 +144,9 @@ const ViewMore = () => {
   }
 
   return (
-    <div className={`viewmore-wrapper ${isAdmin ? 'viewmore-wrapper--admin' : ''}`}>
-      <div className="viewmore">
-        <div className="card">
+    <div className={`viewmore-wrapper w-full ${isAdmin ? 'viewmore-wrapper--admin' : ''}`}>
+      <div className="viewmore flex justify-center">
+        <div className="card relative">
           <div className="close">
             <button
               type="button"

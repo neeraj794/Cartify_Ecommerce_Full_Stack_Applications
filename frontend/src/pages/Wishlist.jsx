@@ -65,8 +65,8 @@ const Wishlist = () => {
   }
 
   return (
-    <main className="cart-page">
-      <header className="cart-header">
+    <main className="cart-page w-full">
+      <header className="cart-header flex justify-between">
         <div>
           <p className="cart-eyebrow">SAVED ITEMS</p>
           <h1>Your wishlist</h1>

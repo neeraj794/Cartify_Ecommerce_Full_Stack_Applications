@@ -38,8 +38,8 @@ const Adminlogin = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Admin Login</h2>
+    <form onSubmit={handleSubmit} className="flex flex-col w-full">
+      <h2 className="font-display">Admin Login</h2>
       <input
         type="email"
         name="email"

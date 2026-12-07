@@ -174,10 +174,10 @@ const Product = () => {
           )}
         </div>
 
-        <div className="product-controls">
+        <div className="product-controls flex flex-wrap items-center">
           <input
             type="search"
-            className="product-search-input"
+            className="product-search-input flex-1"
             placeholder="Search products by title, category, or description..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}

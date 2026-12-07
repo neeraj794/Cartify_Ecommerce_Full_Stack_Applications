@@ -21,9 +21,9 @@ const Footer = () => {
   }
 
   return (
-    <footer className={`app-footer ${isAdmin ? 'app-footer--admin' : ''}`}>
-      <div className="app-footer__inner">
-        <div className="app-footer__grid">
+    <footer className={`app-footer w-full ${isAdmin ? 'app-footer--admin' : ''}`}>
+      <div className="app-footer__inner mx-auto">
+        <div className="app-footer__grid grid">
           <div className="app-footer__brand">
             <Link
               to={isAdmin ? '/adminportal/' : '/usersportal/'}

@@ -55,9 +55,9 @@ const ForgotPassword = () => {
   }
 
   return (
-    <div className="landing-page">
+    <div className="landing-page flex items-center justify-center w-full">
       <ThemeToggle variant="floating" />
-      <div className="landing-auth-panel forgot-shell">
+      <div className="landing-auth-panel forgot-shell flex flex-col justify-center">
         <div className="landing-brand-logo forgot-logo">
           <img src={cartifyLogo} alt="Cartify" />
         </div>

@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --color-copper: #c85a32;
+  --color-copper-dark: #a64422;
+  --color-sage: #2d5a4c;
+  --color-sage-dark: #1f4237;
+  --color-espresso: #171412;
+  --color-alabaster: #faf7f2;
+  --color-amber-gold: #e09f3e;
+}
+
+@import "./App.css" layer(components);
+@import "./theme.css" layer(components);

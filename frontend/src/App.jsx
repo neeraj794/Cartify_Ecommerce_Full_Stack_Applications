@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react'
-import './App.css'
-import './theme.css'
+import './index.css'
 import { Navigate, Route, Routes } from 'react-router'
 import { ToastContainer } from 'react-toastify'
 import Landingpage from './components/Landingpage'
@@ -14,8 +13,8 @@ const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
 const Pagenotfound = lazy(() => import('./components/Pagenotfound'))
 
 const RouteLoader = () => (
-  <main className="cart-page">
-    <p className="cart-message">Loading...</p>
+  <main className="cart-page flex items-center justify-center">
+    <p className="cart-message text-base font-semibold tracking-wide">Loading...</p>
   </main>
 )
 
@@ -38,8 +37,8 @@ const App = () => {
   const { theme } = useTheme()
 
   return (
-    <div className="app-shell">
-      <div className="app-main">
+    <div className="app-shell min-h-screen flex flex-col">
+      <div className="app-main flex-1 flex flex-col">
         <Suspense fallback={<RouteLoader />}>
           <Routes>
             <Route element={<Landingpage />} path="/" />

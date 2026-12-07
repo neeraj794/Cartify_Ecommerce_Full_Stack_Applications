@@ -69,8 +69,8 @@ const Userlogin = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>{isRegisterMode ? 'Create Account' : 'User Login'}</h2>
+    <form onSubmit={handleSubmit} className="flex flex-col w-full">
+      <h2 className="font-display">{isRegisterMode ? 'Create Account' : 'User Login'}</h2>
       {isRegisterMode && (
         <div className="auth-row">
           <input

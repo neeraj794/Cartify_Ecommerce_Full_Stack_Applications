@@ -2,8 +2,8 @@ import { Link } from 'react-router'
 
 const About = () => {
     return (
-        <main className="about-page">
-            <section className="about-hero" aria-labelledby="about-title">
+        <main className="about-page w-full">
+            <section className="about-hero grid items-center" aria-labelledby="about-title">
                 <div className="about-hero__copy">
                     <p className="about-eyebrow">ABOUT CARTIFY</p>
                     <h1 id="about-title">Shopping made simple, thoughtful, and delightful.</h1>

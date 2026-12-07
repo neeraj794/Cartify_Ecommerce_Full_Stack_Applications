@@ -83,8 +83,8 @@ const AdminCoupons = () => {
   }
 
   return (
-    <main className="cart-page">
-      <header className="cart-header">
+    <main className="cart-page w-full">
+      <header className="cart-header flex justify-between">
         <div>
           <p className="cart-eyebrow">PROMOTIONS</p>
           <h1>Promo Codes &amp; Coupons</h1>

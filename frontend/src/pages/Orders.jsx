@@ -191,8 +191,8 @@ const Orders = ({ isAdmin = false }) => {
   }
 
   return (
-    <main className="cart-page">
-      <header className="cart-header">
+    <main className="cart-page w-full">
+      <header className="cart-header flex justify-between">
         <div>
           <p className="cart-eyebrow">{isAdmin ? 'STORE ORDERS' : 'ORDER HISTORY'}</p>
           <h1>{isAdmin ? 'Customer orders & payments' : 'Your orders'}</h1>

@@ -24,8 +24,8 @@ const Home = ({ role = 'customer' }) => {
 
   if (!isAdmin) {
     return (
-      <main className="home-page home-page--customer">
-        <section className="home-page__welcome home-page__welcome--customer">
+      <main className="home-page home-page--customer w-full">
+        <section className="home-page__welcome home-page__welcome--customer flex items-center justify-between">
           <div className="home-page__welcome-copy">
             <p className="home-page__eyebrow">WELCOME TO CARTIFY</p>
             <h1>Discover something you will love</h1>
@@ -84,8 +84,8 @@ const Home = ({ role = 'customer' }) => {
   }
 
   return (
-    <main className="home-page">
-      <section className="home-page__welcome">
+    <main className="home-page w-full">
+      <section className="home-page__welcome flex items-center justify-between">
         <div className="home-page__welcome-copy">
           <p className="home-page__eyebrow">ADMIN DASHBOARD</p>
           <h1>Welcome to your store</h1>

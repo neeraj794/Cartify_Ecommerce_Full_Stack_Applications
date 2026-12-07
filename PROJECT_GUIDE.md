@@ -13,7 +13,7 @@ This document is a complete reference for the **Cartify** full-stack e-commerce 
 - **Axios (`^1.21.1`)** — Centralized API client (`frontend/src/api/client.js`) with automatic `Authorization: Token <token>` injection and `8000ms` timeout.
 - **Material UI (`@mui/material ^9.6.0`, `@mui/icons-material ^9.6.0`, `@emotion/react`, `@emotion/styled`)** — Crisp UI icons across navigation, wishlist, ViewMore, checkout, and admin actions.
 - **React Toastify (`^11.2.0`)** — Bottom-right toast notifications synced automatically with Light/Dark theme.
-- **Custom CSS Design System (`frontend/src/App.css` + `frontend/src/theme.css`)** — **"Warm Atelier & Espresso Craft"** (Light) and **"Nocturne Espresso"** (Dark) themes using Google Fonts (**Fraunces** display serif + **Plus Jakarta Sans** UI sans-serif) and CSS animations (`prefers-reduced-motion` aware).
+- **Tailwind CSS (`tailwindcss` + `@tailwindcss/vite`) + Custom CSS (`frontend/src/index.css`, `App.css`, `theme.css`)** — Tailwind v4 utilities layered cleanly over **"Warm Atelier & Espresso Craft"** (Light) and **"Nocturne Espresso"** (Dark) themes using Google Fonts (**Fraunces** display serif + **Plus Jakarta Sans** UI sans-serif) and CSS animations (`prefers-reduced-motion` aware).
 - **Global Portal Footer (`frontend/src/components/Footer.jsx` + `frontend/src/theme.css`)** — A role-aware footer mounted by `App.jsx` for authenticated Customer and Admin routes, with distinct navigation, payment badges, trust indicators, promo/coupon links, back-to-top behavior, and responsive mobile/tablet layouts.
 - **ESLint (`^10.14.0`)** — Code quality and React Hooks linting.
 
@@ -87,7 +87,8 @@ Cartify_Ecommerce_app/
 │       │   ├── Profile.jsx              # Edit user profile + manage saved delivery addresses
 │       │   ├── ViewMore.jsx             # Product details, qty stepper, wishlist, edit/delete, reviews
 │       │   └── Wishlist.jsx             # Saved items + Move to Cart
-│       ├── App.jsx                      # ProtectedRoute + lazy-loaded portals
+│       ├── App.jsx                      # ProtectedRoute, Footer, & lazy-loaded portals
+│       ├── index.css                    # Tailwind CSS v4 entry, @theme tokens, & @layer components
 │       ├── App.css                      # Layout & responsive breakpoints
 │       ├── theme.css                    # Warm Atelier Light + Nocturne Espresso Dark, app shell & footer
 │       └── main.jsx

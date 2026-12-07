@@ -62,8 +62,8 @@ const AddUsers = () => {
   }
 
   return (
-    <div className="add-users">
-      <div className="head">
+    <div className="add-users w-full flex flex-col items-center">
+      <div className="head flex items-center justify-between">
         <h1>Add Users Details</h1>
         <button type="button" onClick={() => navigate('/adminportal/users')}>
           Close

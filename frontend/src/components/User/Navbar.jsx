@@ -31,7 +31,7 @@ const Navbar = () => {
         <UserNavbar onNavigate={closeMenu} />
       )}
 
-      <div className="navbar-controls">
+      <div className="navbar-controls flex items-center">
         <ThemeToggle variant="navbar" />
         <button
           type="button"
