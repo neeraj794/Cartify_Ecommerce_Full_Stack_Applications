@@ -959,6 +959,13 @@ body {
   padding-left: 0.9rem;
 }
 
+@media (max-width: 960px) {
+  .navbar-controls {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;

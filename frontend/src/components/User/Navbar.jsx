@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
-import MenuIcon from '@mui/icons-material/Menu'
-import CloseIcon from '@mui/icons-material/Close'
 import cartifyLogo from '../../assets/images/cartify_logo.png'
 import AdminNavbar from '../Admin/AdminNavbar'
 import UserNavbar from '../User/UserNavbar'
@@ -40,7 +38,11 @@ const Navbar = () => {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}
         >
-          {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          <span className="hamburger-box" aria-hidden="true">
+            <span className="hamburger-line hamburger-line--top" />
+            <span className="hamburger-line hamburger-line--mid" />
+            <span className="hamburger-line hamburger-line--bot" />
+          </span>
         </button>
       </div>
     </header>

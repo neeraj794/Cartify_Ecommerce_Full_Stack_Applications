@@ -259,12 +259,60 @@ button {
   background: rgb(255 255 255 / 10%);
   color: #f4f7fb;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 
 .navbar-toggle:hover {
   background: rgb(255 255 255 / 20%);
   border-color: var(--brand-gold);
+}
+
+.navbar-toggle:active {
+  transform: scale(0.94);
+}
+
+.hamburger-box {
+  position: relative;
+  width: 20px;
+  height: 14px;
+  display: inline-block;
+}
+
+.hamburger-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background-color: currentColor;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, top 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hamburger-line--top {
+  top: 0;
+}
+
+.hamburger-line--mid {
+  top: 6px;
+}
+
+.hamburger-line--bot {
+  top: 12px;
+}
+
+.navbar.navbar--open .hamburger-line--top {
+  top: 6px;
+  transform: rotate(45deg);
+}
+
+.navbar.navbar--open .hamburger-line--mid {
+  opacity: 0;
+  transform: scaleX(0.3);
+}
+
+.navbar.navbar--open .hamburger-line--bot {
+  top: 6px;
+  transform: rotate(-45deg);
 }
 
 .navbar .links {
@@ -355,39 +403,123 @@ button {
   }
 
   .navbar .links {
-    display: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 0fr;
+    justify-content: stretch;
+    align-content: start;
     grid-column: 1 / -1;
     grid-row: 2;
     width: 100%;
-    padding: 0.65rem 0 0.85rem;
-    border-top: 1px solid rgb(255 255 255 / 12%);
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    border-top: 1px solid transparent;
+    transition:
+      grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease,
+      padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s ease,
+      visibility 0s linear 0.34s;
   }
 
   .navbar.navbar--open .links {
-    display: block;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    padding: 0.75rem 0 0.95rem;
+    border-top-color: rgb(255 255 255 / 12%);
+    transition:
+      grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease,
+      padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s ease,
+      visibility 0s linear 0s;
   }
 
   .navbar .links ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.35rem 0.65rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+    width: 100%;
+    gap: 0.5rem;
+    min-height: 0;
+    overflow: hidden;
   }
+
+  .navbar .links ul li {
+    width: 100%;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .navbar.navbar--open .links ul li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .navbar.navbar--open .links ul li:nth-child(1) { transition-delay: 0.03s; }
+  .navbar.navbar--open .links ul li:nth-child(2) { transition-delay: 0.05s; }
+  .navbar.navbar--open .links ul li:nth-child(3) { transition-delay: 0.07s; }
+  .navbar.navbar--open .links ul li:nth-child(4) { transition-delay: 0.09s; }
+  .navbar.navbar--open .links ul li:nth-child(5) { transition-delay: 0.11s; }
+  .navbar.navbar--open .links ul li:nth-child(6) { transition-delay: 0.13s; }
+  .navbar.navbar--open .links ul li:nth-child(7) { transition-delay: 0.15s; }
+  .navbar.navbar--open .links ul li:nth-child(8) { transition-delay: 0.17s; }
 
   .navbar .links ul li a,
   .navbar .links ul li .nav-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    min-height: 42px;
     text-align: center;
-    padding: 0.58rem 0.75rem;
-    border-radius: 8px;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid rgb(255 255 255 / 10%);
     background: rgb(255 255 255 / 6%);
+    font-size: 0.84rem;
+    letter-spacing: 0.05em;
   }
 
+  .navbar .links ul li a:hover {
+    transform: translateY(-1px);
+    border-color: rgb(244 173 66 / 40%);
+    background: rgb(255 255 255 / 11%);
+  }
+
+  .navbar .links ul li a::after,
   .navbar .links ul li a.active::after {
     display: none;
   }
 
   .navbar .links ul li a.active {
+    border-color: rgb(244 173 66 / 52%);
     background: rgb(244 173 66 / 16%);
+    color: #ffd27b;
+    box-shadow: inset 0 0 0 1px rgb(244 173 66 / 14%);
+  }
+
+  .navbar .links ul li .nav-logout-btn {
+    border-color: rgb(248 113 113 / 26%);
+    background: rgb(220 38 38 / 12%);
+    color: #fca5a5;
+  }
+
+  .navbar .links ul li .nav-logout-btn:hover {
+    border-color: rgb(248 113 113 / 50%);
+    background: rgb(220 38 38 / 22%);
+    color: #fecaca;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .navbar .links ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
