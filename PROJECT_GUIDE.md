@@ -14,6 +14,7 @@ This document is a complete reference for the **Cartify** full-stack e-commerce 
 - **Material UI (`@mui/material ^9.6.0`, `@mui/icons-material ^9.6.0`, `@emotion/react`, `@emotion/styled`)** — Crisp UI icons across navigation, wishlist, ViewMore, checkout, and admin actions.
 - **React Toastify (`^11.2.0`)** — Bottom-right toast notifications synced automatically with Light/Dark theme.
 - **Custom CSS Design System (`frontend/src/App.css` + `frontend/src/theme.css`)** — **"Warm Atelier & Espresso Craft"** (Light) and **"Nocturne Espresso"** (Dark) themes using Google Fonts (**Fraunces** display serif + **Plus Jakarta Sans** UI sans-serif) and CSS animations (`prefers-reduced-motion` aware).
+- **Global Portal Footer (`frontend/src/components/Footer.jsx` + `frontend/src/theme.css`)** — A role-aware footer mounted by `App.jsx` for authenticated Customer and Admin routes, with distinct navigation, payment badges, trust indicators, promo/coupon links, back-to-top behavior, and responsive mobile/tablet layouts.
 - **ESLint (`^10.14.0`)** — Code quality and React Hooks linting.
 
 ### Backend
@@ -72,6 +73,7 @@ Cartify_Ecommerce_app/
 │       ├── components/
 │       │   ├── Admin/                   # AdminPortal, AdminNavbar, Adminlogin, AddProduct, Users, AddUsers
 │       │   ├── User/                    # Usersportal, UserNavbar, Navbar, Userlogin, Carts
+│       │   ├── Footer.jsx               # Role-aware global portal footer
 │       │   ├── Home.jsx                 # Customer welcome + Admin live MySQL analytics dashboard
 │       │   ├── Landingpage.jsx          # Split editorial Login/Sign-Up screen
 │       │   ├── Pagenotfound.jsx
@@ -87,7 +89,7 @@ Cartify_Ecommerce_app/
 │       │   └── Wishlist.jsx             # Saved items + Move to Cart
 │       ├── App.jsx                      # ProtectedRoute + lazy-loaded portals
 │       ├── App.css                      # Layout & responsive breakpoints
-│       ├── theme.css                    # Warm Atelier Light + Nocturne Espresso Dark + animations
+│       ├── theme.css                    # Warm Atelier Light + Nocturne Espresso Dark, app shell & footer
 │       └── main.jsx
 ├── README.md
 └── PROJECT_GUIDE.md                     # This file
@@ -156,6 +158,7 @@ npm.cmd run dev
 
 ### Storefront & Shopping Experience (`/usersportal/*`)
 - **Responsive Navigation & Theme Toggle:** Sticky Espresso navbar with mobile hamburger drawer (`<= 960px`), **Dark / Light Mode** toggle persisted in `localStorage` (`cartify_theme`) + system preference fallback.
+- **Portal Footer:** `Footer.jsx` is rendered inside the global app shell on authenticated Customer and Admin routes. The Customer footer links to the catalog, wishlist, cart, orders, profile, addresses, and About page; it also shows secure-checkout/free-shipping badges, five payment methods, and the `CARTIFY10` promotion shortcut.
 - **Product Catalog (`/usersportal/products`):**
   - Category filter pills (`All`, `Men's Clothing`, `Jewellery`, `Electronics`, `Women's Clothing`).
   - Instant keyword search (`title`, `description`, `category`) and sorting (`Featured`, `Price: Low to High`, `Price: High to Low`, `Top Rated`).
@@ -178,6 +181,7 @@ npm.cmd run dev
 
 ### Admin Portal (`/adminportal/*`)
 - **Live MySQL Analytics Dashboard (`/adminportal/`):** Real-time KPI cards (`Total Revenue`, `Total Orders`, `Customers`, `Catalog Products`, `Active Coupons`), payment breakdown by method/status, and low-stock alerts (`stock <= 5`).
+- **Role-Aware Admin Footer:** The global footer switches to the Admin theme and links to the dashboard, catalog, product/user creation, orders, and coupons; it includes payment-gateway badges and a direct coupon-management shortcut.
 - **Catalog Management (`/adminportal/products`, `/addproducts`, `/editproduct/:id`, `/viewmore/:id`):** Create, edit, and delete products (including `stock`, pricing, category, rating, and image URL).
 - **User Management (`/adminportal/users`, `/addusers`):** View registered customers, add new users, and delete users safely (self-deletion blocked).
 - **Order & Payment Management (`/adminportal/orders`):** Update order lifecycle status (`pending`, `confirmed`, `shipped`, `delivered`, `cancelled`) and payment status (`paid`, `pending_cod`, `refunded`); delivering a COD order auto-marks payment as `paid`, and cancelling restores stock.

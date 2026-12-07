@@ -12,6 +12,7 @@ Full-stack Cartify e-commerce application built with:
 - **Catalog, Search, Sort & Stock:** Category filtering, live keyword search, price/rating sorting, stock indicators, and product editing.
 - **Wishlist & Customer Reviews:** Save/remove wishlist items, move wishlist items directly to cart, and submit 1–5 star product reviews that recalculate ratings in MySQL.
 - **Profile & Saved Addresses:** Customers can edit profile details and manage multiple shipping addresses (`Home`, `Work`, `Other`) with one-click checkout selection.
+- **Responsive Portal Footer:** Customer and admin portals now include a role-aware footer with portal-specific navigation, accepted-payment badges, Cartify trust indicators, promo/coupon shortcuts, and a back-to-top action. The content and layout adapt for desktop, tablet, and mobile widths.
 - **Checkout, Coupons & 5 Payment Methods:**
   - Promo codes (`CARTIFY10`, `WELCOME15`, `FLAT5`) with GST (5%) and shipping breakdown
   - Payment options: **Credit / Debit Card**, **UPI**, **Net Banking**, **Digital Wallet**, and **Cash on Delivery**
