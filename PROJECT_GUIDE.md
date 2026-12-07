@@ -13,7 +13,7 @@ This document is a complete reference for the **Cartify** full-stack e-commerce 
 - **Axios (`^1.21.1`)** — Centralized API client (`frontend/src/api/client.js`) with automatic `Authorization: Token <token>` injection and `8000ms` timeout.
 - **Material UI (`@mui/material ^9.6.0`, `@mui/icons-material ^9.6.0`, `@emotion/react`, `@emotion/styled`)** — Crisp UI icons across navigation, wishlist, ViewMore, checkout, and admin actions.
 - **React Toastify (`^11.2.0`)** — Bottom-right toast notifications synced automatically with Light/Dark theme.
-- **Tailwind CSS (`tailwindcss` + `@tailwindcss/vite`) + Custom CSS (`frontend/src/index.css`, `App.css`, `theme.css`)** — Tailwind v4 utilities layered cleanly over **"Warm Atelier & Espresso Craft"** (Light) and **"Nocturne Espresso"** (Dark) themes using Google Fonts (**Fraunces** display serif + **Plus Jakarta Sans** UI sans-serif) and CSS animations (`prefers-reduced-motion` aware).
+- **Tailwind CSS v4 (`tailwindcss ^4.3.5` + `@tailwindcss/vite ^4.3.5`) + Custom CSS (`frontend/src/index.css`, `App.css`, `theme.css`)** — The `@tailwindcss/vite` plugin enables utility classes while `index.css` imports Tailwind plus both existing custom stylesheets as the components layer. Shared Tailwind theme tokens preserve the **"Warm Atelier & Espresso Craft"** (Light) and **"Nocturne Espresso"** (Dark) themes using Google Fonts (**Fraunces** display serif + **Plus Jakarta Sans** UI sans-serif) and CSS animations (`prefers-reduced-motion` aware).
 - **Global Portal Footer (`frontend/src/components/Footer.jsx` + `frontend/src/theme.css`)** — A role-aware footer mounted by `App.jsx` for authenticated Customer and Admin routes, with distinct navigation, payment badges, trust indicators, promo/coupon links, back-to-top behavior, and responsive mobile/tablet layouts.
 - **ESLint (`^10.14.0`)** — Code quality and React Hooks linting.
 
@@ -62,7 +62,7 @@ Cartify_Ecommerce_app/
 ├── frontend/
 │   ├── index.html                       # Fraunces & Plus Jakarta Sans Google Fonts
 │   ├── package.json
-│   ├── vite.config.js                   # Port 5174, /api proxy, optimizeDeps, manualChunks
+│   ├── vite.config.js                   # Port 5174, /api proxy, Tailwind v4 plugin, optimizeDeps, manualChunks
 │   └── src/
 │       ├── api/
 │       │   ├── client.js                # Axios client + Token interceptor
@@ -159,6 +159,7 @@ npm.cmd run dev
 
 ### Storefront & Shopping Experience (`/usersportal/*`)
 - **Responsive Navigation & Theme Toggle:** Sticky Espresso navbar with mobile hamburger drawer (`<= 960px`), **Dark / Light Mode** toggle persisted in `localStorage` (`cartify_theme`) + system preference fallback.
+- **Tailwind v4 Utility Layer:** Components combine existing semantic CSS classes with Tailwind utilities for flex/grid layouts, sizing, spacing, typography, borders, and dark-mode variants. `frontend/src/index.css` imports Tailwind and preserves `App.css`/`theme.css` in the components layer, while `frontend/src/App.jsx` serves as the shared light/dark app shell.
 - **Portal Footer:** `Footer.jsx` is rendered inside the global app shell on authenticated Customer and Admin routes. The Customer footer links to the catalog, wishlist, cart, orders, profile, addresses, and About page; it also shows secure-checkout/free-shipping badges, five payment methods, and the `CARTIFY10` promotion shortcut.
 - **Product Catalog (`/usersportal/products`):**
   - Category filter pills (`All`, `Men's Clothing`, `Jewellery`, `Electronics`, `Women's Clothing`).

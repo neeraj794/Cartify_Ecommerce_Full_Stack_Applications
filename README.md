@@ -2,7 +2,7 @@
 
 Full-stack Cartify e-commerce application built with:
 
-- **Frontend:** React 19 + Vite + React Router + Axios + Material UI Icons + React Toastify
+- **Frontend:** React 19 + Vite + React Router + Axios + Tailwind CSS v4 + Material UI Icons + React Toastify
 - **Backend:** Django 6 + Django REST Framework (Token Authentication, CORS)
 - **Database:** MySQL 8.4 (`cartify_db` via PyMySQL)
 
@@ -13,6 +13,7 @@ Full-stack Cartify e-commerce application built with:
 - **Wishlist & Customer Reviews:** Save/remove wishlist items, move wishlist items directly to cart, and submit 1–5 star product reviews that recalculate ratings in MySQL.
 - **Profile & Saved Addresses:** Customers can edit profile details and manage multiple shipping addresses (`Home`, `Work`, `Other`) with one-click checkout selection.
 - **Responsive Portal Footer:** Customer and admin portals now include a role-aware footer with portal-specific navigation, accepted-payment badges, Cartify trust indicators, promo/coupon shortcuts, and a back-to-top action. The content and layout adapt for desktop, tablet, and mobile widths.
+- **Tailwind-Enhanced Interface:** Tailwind CSS v4 utility classes work alongside the existing Warm Atelier/Nocturne Espresso custom themes, covering flexible layouts, spacing, typography, dark-mode states, and shared portal components.
 - **Checkout, Coupons & 5 Payment Methods:**
   - Promo codes (`CARTIFY10`, `WELCOME15`, `FLAT5`) with GST (5%) and shipping breakdown
   - Payment options: **Credit / Debit Card**, **UPI**, **Net Banking**, **Digital Wallet**, and **Cash on Delivery**
