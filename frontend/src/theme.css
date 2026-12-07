@@ -1656,3 +1656,269 @@ body,
   background: #3d1c1f;
   color: #fca5a5;
 }
+
+
+/* --------------------------------------------------------------------------
+   Global App Shell & Responsive Footer (Light & Dark Modes)
+   -------------------------------------------------------------------------- */
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main > .landing-page {
+  flex: 1 0 auto;
+  min-height: 0;
+  padding-top: 4.5rem;
+}
+
+.app-footer {
+  flex-shrink: 0;
+  width: 100%;
+  background: linear-gradient(125deg, #171412 0%, #241e19 100%);
+  color: #e9e0d4;
+  border-top: 3px solid var(--brand-gold);
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
+}
+
+.app-footer--admin {
+  background: linear-gradient(125deg, #17141f 0%, #231d33 100%);
+}
+
+.app-footer__inner {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.app-footer__grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr 0.9fr 1.15fr;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgb(250 247 242 / 12%);
+}
+
+.app-footer__logo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 11px;
+  background: rgba(250, 247, 242, 0.96);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 24%);
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-editorial);
+}
+
+.app-footer__logo-pill:hover {
+  transform: translateY(-1px);
+}
+
+.app-footer__logo-pill img {
+  width: 124px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.app-footer__tagline {
+  margin-top: 0.9rem;
+  color: #bfb5a8;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  max-width: 340px;
+}
+
+.app-footer__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.app-footer__trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 7%);
+  border: 1px solid rgb(250 247 242 / 14%);
+  color: #f4be66;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.app-footer__col h3 {
+  font-family: "Fraunces", Georgia, serif;
+  color: #faf7f2;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.01em;
+}
+
+.app-footer__col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.app-footer__col ul li a {
+  color: #c8bfb2;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s var(--ease-editorial);
+  display: inline-block;
+}
+
+.app-footer__col ul li a:hover {
+  color: #f4be66;
+  transform: translateX(3px);
+}
+
+.app-footer__payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.app-footer__pay-pill {
+  padding: 0.28rem 0.65rem;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(250 247 242 / 15%);
+  color: #f3ede2;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.app-footer__promo-note {
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
+  color: #bfb5a8;
+}
+
+.app-footer__promo-note strong,
+.app-footer__promo-note a {
+  color: #f4be66;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.app-footer__promo-note a:hover {
+  text-decoration: underline;
+}
+
+.app-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+}
+
+.app-footer__copy {
+  color: #a89f92;
+  font-size: 0.82rem;
+}
+
+.app-footer__top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgb(250 247 242 / 22%);
+  background: rgb(255 255 255 / 7%);
+  color: #f4be66;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-editorial);
+}
+
+.app-footer__top-btn:hover {
+  background: rgb(255 255 255 / 14%);
+  border-color: var(--brand-gold);
+  transform: translateY(-2px);
+}
+
+/* Compact footer for Login / Forgot Password / 404 */
+.app-footer--compact {
+  padding: 0.9rem clamp(1rem, 4vw, 3.5rem);
+  border-top-width: 2px;
+}
+
+.app-footer__compact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+}
+
+.app-footer__compact-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  color: #c8bfb2;
+  font-size: 0.84rem;
+}
+
+.app-footer__compact-brand .app-footer__logo-pill img {
+  width: 98px;
+  height: 32px;
+}
+
+.app-footer__compact-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+}
+
+.app-footer__compact-links a {
+  color: #f4be66;
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-footer__compact-links a:hover {
+  text-decoration: underline;
+}
+
+:root[data-theme="dark"] .app-footer {
+  background: linear-gradient(125deg, #0d0b0a 0%, #171411 100%);
+  border-top-color: #d99438;
+}
+
+@media (max-width: 960px) {
+  .app-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .app-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .app-footer__bottom,
+  .app-footer__compact-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

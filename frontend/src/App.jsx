@@ -4,6 +4,7 @@ import './theme.css'
 import { Navigate, Route, Routes } from 'react-router'
 import { ToastContainer } from 'react-toastify'
 import Landingpage from './components/Landingpage'
+import Footer from './components/Footer'
 import { useAuth } from './context/authContext'
 import { useTheme } from './context/themeContext'
 
@@ -37,32 +38,35 @@ const App = () => {
   const { theme } = useTheme()
 
   return (
-    <>
-      <Suspense fallback={<RouteLoader />}>
-        <Routes>
-          <Route element={<Landingpage />} path="/" />
-          <Route
-            element={
-              <ProtectedRoute requireAdmin>
-                <AdminPortal />
-              </ProtectedRoute>
-            }
-            path="/adminportal/*"
-          />
-          <Route
-            element={
-              <ProtectedRoute>
-                <Usersportal />
-              </ProtectedRoute>
-            }
-            path="/usersportal/*"
-          />
-          <Route element={<ForgotPassword />} path="/forget" />
-          <Route element={<Pagenotfound />} path="/*" />
-        </Routes>
-      </Suspense>
+    <div className="app-shell">
+      <div className="app-main">
+        <Suspense fallback={<RouteLoader />}>
+          <Routes>
+            <Route element={<Landingpage />} path="/" />
+            <Route
+              element={
+                <ProtectedRoute requireAdmin>
+                  <AdminPortal />
+                </ProtectedRoute>
+              }
+              path="/adminportal/*"
+            />
+            <Route
+              element={
+                <ProtectedRoute>
+                  <Usersportal />
+                </ProtectedRoute>
+              }
+              path="/usersportal/*"
+            />
+            <Route element={<ForgotPassword />} path="/forget" />
+            <Route element={<Pagenotfound />} path="/*" />
+          </Routes>
+        </Suspense>
+      </div>
+      <Footer />
       <ToastContainer position="bottom-right" autoClose={1800} theme={theme} />
-    </>
+    </div>
   )
 }
 
